@@ -1,4 +1,5 @@
 import cleanHTML from "../helpers/cleanHTML.js";
+import { debounce } from "../helpers/debounce.js";
 
 export default class AppSearch extends HTMLElement {
   constructor() {
@@ -8,9 +9,24 @@ export default class AppSearch extends HTMLElement {
 
   connectedCallback() {
     this.render();
-    this.shadowRoot
-      .querySelector(".search")
-      .addEventListener("search", (e) => this.search(e));
+    this.debouncedSearch = debounce(this.search.bind(this), 250);
+
+    const searchInput = this.shadowRoot.querySelector(".search");
+
+    searchInput.addEventListener("input", (e) => {
+      this.debouncedSearch(e.target.value);
+    });
+
+    searchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        this.debouncedSearch.cancel();
+        this.search(e.target.value);
+      }
+    });
+  }
+
+  disconnectedCallback() {
+    this.debouncedSearch?.cancel();
   }
 
   render() {
@@ -44,11 +60,13 @@ export default class AppSearch extends HTMLElement {
     `;
   }
 
-  search(e) {
-    if (e.target.value.trim().length > 0) {
-      const query = encodeURIComponent(cleanHTML(e.target.value.trim()));
-      location.hash = `#/shows/search?q=${query}`;
-    }
+  search(queryValue) {
+    const value = queryValue?.trim();
+
+    if (!value) return (location.hash = `#/shows`);
+
+    const query = encodeURIComponent(cleanHTML(value));
+    location.hash = `#/shows/search?q=${query}`;
   }
 }
 

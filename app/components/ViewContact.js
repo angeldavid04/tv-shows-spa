@@ -39,6 +39,10 @@ export default class ViewContact extends HTMLElement {
           color: var(--clr-primary);
         }
 
+        contact-form {
+          max-width: 34rem;
+        }
+
         .form-container {
           display: flex;
           gap: 1rem;
