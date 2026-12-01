@@ -9,8 +9,10 @@ export default class AppToast extends HTMLElement {
   }
 
   attributeChangedCallback(name, oldValue, newValue) {
-    this.#fadeIn(newValue);
-    this.#fadeOut(newValue);
+    if (name === "active") {
+      this.#fadeIn(newValue);
+      this.#fadeOut(newValue);
+    }
   }
 
   connectedCallback() {
