@@ -76,15 +76,15 @@ export default class ContactForm extends HTMLElement {
       <form id="form">
         <div class="input-group">
           <label for="name">Name</label>
-          <input type="text" id="name" placeholder="e.g. John Doe">
+          <input type="text" id="name" name="name" placeholder="e.g. John Doe">
         </div>
         <div class="input-group">
           <label for="">Email</label>
-          <input type="email" placeholder="e.g. john_doe@email.com">
+          <input type="email" name="email" placeholder="e.g. john_doe@email.com">
         </div>
         <div class="input-group">
           <label for="">Message</label>
-          <textarea name="" id="" rows="4" placeholder="e.g. Thanks for the shows info!"></textarea>
+          <textarea name="message" id="" rows="4" placeholder="e.g. Thanks for the shows info!"></textarea>
         </div>
         <button type="submit">Submit</button>
       </form>
@@ -94,6 +94,17 @@ export default class ContactForm extends HTMLElement {
 
   submit(e) {
     e.preventDefault();
+
+    if (
+      !e.target.name.value?.trim() ||
+      !e.target.email.value?.trim() ||
+      !e.target.message.value?.trim()
+    ) {
+      return;
+    }
+
+    e.target.reset();
+    this.$toast.setAttribute("success", "");
     this.$toast.setAttribute("active", "");
   }
 }
