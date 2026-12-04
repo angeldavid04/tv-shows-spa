@@ -122,7 +122,7 @@ export default class ViewShow extends HTMLElement {
         }
 
         .cover-img {
-          max-width: 24rem;
+          width: 24rem;
         }
 
         .card.episodes {
@@ -174,6 +174,18 @@ export default class ViewShow extends HTMLElement {
 
         .chips {
           margin-block-end: .5rem;
+        }
+
+        @media (width <= 42rem) {
+          .container {
+            margin-block-start: 1rem;
+            flex-direction: column;
+            height: fit-content;
+          }
+
+          .cover-img {
+            max-width: 50%;
+          }
         }
       </style>
       <div class="container">
