@@ -203,7 +203,7 @@ export default class ViewShow extends HTMLElement {
             ${this.createChips()}
             <div class="rating">
               <img src="./app/assets/img/star-filled.png" alt="rating">
-              <p>4</p>
+              <p>${this.showData.rating?.average ?? "?"}</p>
             </div>
           </div>
           <div class="card">
