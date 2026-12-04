@@ -42,9 +42,9 @@ export default class PeopleCard extends HTMLElement {
           }
  
           .card-content {
-            margin-block: .75rem 1.25rem;
+            margin-block: .75rem;
             margin-inline: .75rem;
-            min-height: 4rem;
+            min-height: 2rem;
           }
           
           ::slotted([slot="img"]) {
@@ -72,7 +72,6 @@ export default class PeopleCard extends HTMLElement {
           <slot name="img"></slot>
           <div class="card-content">
             <slot name="title"></slot>
-            <slot name="previous"></slot>
           </div>
         </article>
       </a>
