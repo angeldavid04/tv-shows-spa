@@ -202,7 +202,6 @@ Data comes from the public [TVmaze API](https://www.tvmaze.com/api) (no key requ
 - The contact form is front-end only; it validates and shows a toast but does not send anything.
 - Only the first page of shows is requested.
 - Show details assume the API returns an image and embedded episodes.
-- The rating on the show detail page is hard-coded; the search cards use the real API value.
 - No automated tests, linter or build pipeline yet.
 
 ## License
